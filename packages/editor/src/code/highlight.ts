@@ -9,6 +9,10 @@ import { AUTO, findLanguage } from "./languages";
 /** Longer code stays in one colour, so that typing in it stays fast. */
 const LONGEST = 40_000;
 
+/** How long to wait before asking again for a language that could not be downloaded. */
+const RETRY_AFTER = 5_000;
+const failedAt = new Map<string, number>();
+
 type Part = { properties?: { className?: string[] }; children?: Part[] };
 
 /** Prism's names, such as "list" or "title", must not meet the app's own class names. */
@@ -60,7 +64,12 @@ export const codeColours = createExtension({
         if (refractor.registered(language)) {
           return [name, ...colour({ content, language, pos, size })];
         }
-        return found.load().then(({ default: syntax }) => refractor.register(syntax));
+        // The plugin reads the block again as soon as this ends, so a failure must not ask at once.
+        if (Date.now() - (failedAt.get(language) ?? -Infinity) < RETRY_AFTER) return [name];
+        return found.load().then(
+          ({ default: syntax }) => refractor.register(syntax),
+          () => void failedAt.set(language, Date.now()),
+        );
       },
     }),
   ],
