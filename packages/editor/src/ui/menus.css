@@ -1,0 +1,349 @@
+/* Menus, the selection card and the buttons beside a block, for a mouse. */
+@keyframes motion-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.motion-editor .bn-menu-dropdown,
+.motion-editor .bn-suggestion-menu,
+.motion-editor .bn-formatting-toolbar,
+.motion-editor .bn-form-popover,
+.motion-editor .bn-link-toolbar {
+  animation: motion-pop-in 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-editor .bn-menu-dropdown,
+  .motion-editor .bn-suggestion-menu,
+  .motion-editor .bn-formatting-toolbar,
+  .motion-editor .bn-form-popover,
+  .motion-editor .bn-link-toolbar {
+    animation: none;
+  }
+}
+
+/* + and handle */
+.motion-editor .bn-side-menu {
+  height: 24px;
+}
+
+.motion-editor .bn-side-menu-button.mantine-UnstyledButton-root {
+  position: relative;
+  width: 24px;
+  min-width: 0;
+  height: 24px;
+  border-radius: 4px;
+  transition: background-color 20ms ease-in;
+}
+
+.motion-editor .bn-side-menu-button[draggable="true"] {
+  width: 18px;
+}
+
+.motion-editor .bn-side-menu-button.mantine-UnstyledButton-root svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.motion-editor .bn-side-menu-button::after {
+  content: "Click to add below";
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  z-index: 1;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #0f0f0f;
+  color: #ffffff;
+  font: 500 12px/17px var(--motion-font);
+  text-align: center;
+  white-space: pre;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 50ms ease-out;
+}
+
+.motion-editor .bn-side-menu-button[draggable="true"]::after {
+  content: "Drag to move\A Click to open menu";
+}
+
+.motion-editor .bn-side-menu-button:hover:not([aria-expanded="true"])::after {
+  opacity: 1;
+  transition-delay: 400ms;
+}
+
+/* Every menu */
+.motion-editor .bn-menu-dropdown {
+  padding: 4px;
+  font-family: var(--motion-font);
+}
+
+.motion-editor .bn-drag-handle-menu.motion-menu {
+  width: 265px !important;
+}
+
+.motion-editor .motion-turn-menu {
+  width: 220px !important;
+}
+
+.motion-editor .motion-color-menu {
+  width: 220px !important;
+  max-height: min(80vh, 480px) !important;
+  overflow-y: auto;
+}
+
+.motion-editor .bn-menu-dropdown .mantine-Menu-label,
+.motion-editor .bn-suggestion-menu-label {
+  padding: 8px 8px 6px;
+  background: none;
+  color: var(--motion-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14.4px;
+}
+
+.motion-editor .bn-menu-item.mantine-Menu-item {
+  box-sizing: border-box;
+  min-height: 28px;
+  height: 28px;
+  padding: 0 8px;
+  font: 14px/16.8px var(--motion-font);
+  transition: background-color 20ms ease-in;
+}
+
+.motion-editor .bn-menu-item.mantine-Menu-item:is([data-hovered], :focus-visible) {
+  outline: none;
+  background-color: var(--motion-hover);
+}
+
+.motion-editor .bn-menu-item .mantine-Menu-itemSection[data-position="left"] {
+  justify-content: center;
+  width: 20px;
+  margin-inline-end: 8px;
+  color: var(--motion-icon);
+}
+
+/* The arrow of a submenu is drawn by Motion. */
+.motion-editor .motion-menu .mantine-Menu-itemSection[data-position="right"] {
+  display: none;
+}
+
+.motion-editor .motion-menu .mantine-Menu-itemLabel {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+}
+
+.motion-menu-text {
+  flex: 1;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.motion-menu-keys {
+  color: var(--motion-text-tertiary);
+  font-size: 12px;
+}
+
+.motion-menu-more {
+  flex: none;
+  color: var(--motion-icon-tertiary);
+}
+
+.motion-menu-check {
+  flex: none;
+  color: var(--motion-icon);
+}
+
+.motion-editor .bn-menu-dropdown .mantine-Menu-divider {
+  margin: 4px 8px;
+  border-color: var(--motion-line-soft);
+}
+
+.motion-editor .motion-color-menu .bn-menu-item.mantine-Menu-item {
+  height: 32px;
+}
+
+.motion-editor .motion-color-menu .mantine-Menu-itemSection[data-position="left"] {
+  width: 26px;
+}
+
+.motion-menu-search {
+  box-sizing: border-box;
+  width: calc(100% - 8px);
+  height: 28px;
+  margin: 4px;
+  padding: 0 8px;
+  border: 1px solid var(--motion-line);
+  border-radius: 6px;
+  outline: none;
+  background: var(--motion-tint);
+  color: var(--motion-text);
+  font: 14px/20px var(--motion-font);
+}
+
+.motion-menu-search:focus {
+  border-color: var(--motion-focus);
+  box-shadow: 0 0 0 1px var(--motion-focus);
+}
+
+.motion-menu-search::placeholder {
+  color: var(--motion-text-tertiary);
+}
+
+.motion-menu-empty {
+  margin: 0;
+  padding: 6px 8px 8px;
+  color: var(--motion-text-tertiary);
+  font-size: 14px;
+}
+
+.motion-menu:has([role="menuitem"]) .motion-menu-empty {
+  display: none;
+}
+
+.motion-swatch {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--motion-line);
+  border-radius: 6px;
+  color: var(--motion-text);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* The menu opened by "/" */
+.motion-editor .bn-suggestion-menu {
+  width: 265px;
+  padding: 4px;
+  font-family: var(--motion-font);
+}
+
+.motion-editor .bn-suggestion-menu-item:not(.bn-suggestion-menu-item-small) {
+  box-sizing: border-box;
+  min-height: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 6px;
+}
+
+.motion-editor .bn-mt-suggestion-menu-item-section[data-position="left"] {
+  width: 20px;
+  margin-inline-end: 8px;
+  padding: 0;
+  background: none;
+  color: var(--motion-icon);
+}
+
+.motion-editor .bn-mt-suggestion-menu-item-title {
+  font-weight: 400;
+  line-height: 16.8px;
+}
+
+.motion-editor .bn-mt-suggestion-menu-item-subtitle {
+  display: none;
+}
+
+.motion-editor .bn-mt-suggestion-menu-item-section .mantine-Badge-root {
+  height: auto;
+  padding: 0;
+  background: none;
+  color: var(--motion-text-tertiary);
+  font: 400 12px/16px var(--motion-font);
+  text-transform: none;
+}
+
+/* The card for selected text: a row for the block, then rows of five buttons. */
+.motion-editor .motion-format-card {
+  display: grid;
+  grid-template-columns: repeat(5, 32px);
+  gap: 4px;
+  box-sizing: border-box;
+  width: 192px;
+  padding: 8px;
+  overflow: visible;
+  border-radius: 14px;
+  font-family: var(--motion-font);
+}
+
+.motion-editor .motion-format-card .bn-toolbar-button {
+  width: 32px;
+  min-width: 0;
+  height: 28px;
+  min-height: 0;
+  transition: background-color 20ms ease-in;
+}
+
+.motion-editor .motion-format-card .bn-toolbar-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.motion-editor .motion-format-card .bn-toolbar-button[data-disabled] {
+  background: none;
+  opacity: 0.4;
+}
+
+.motion-editor .motion-format-card .motion-format-type {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 0 6px;
+  font: 14px/16.8px var(--motion-font);
+}
+
+.motion-editor .motion-format-type :is(.mantine-Button-inner, .mantine-Button-label) {
+  flex: 1;
+  gap: 8px;
+  width: 100%;
+}
+
+.motion-editor .motion-format-card .motion-format-type .motion-menu-more {
+  width: 16px;
+  height: 16px;
+}
+
+.motion-format-line {
+  grid-column: 1 / -1;
+  height: 1px;
+  margin-block: 2px;
+  background: var(--motion-line-soft);
+}
+
+.motion-format-color {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--motion-line);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.motion-editor .bn-tooltip {
+  padding: 4px 8px;
+  font-family: var(--motion-font);
+}
+
+.motion-editor .bn-tooltip .mantine-Text-root {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 17px;
+}
+
+.motion-editor .bn-tooltip .mantine-Text-root + .mantine-Text-root {
+  opacity: 0.6;
+}

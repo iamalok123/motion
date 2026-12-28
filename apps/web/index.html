@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Motion</title>
+    <script>
+      // Browsers leave this out on addresses such as http://192.168.1.5, which is how Motion is
+      // opened on a phone in the same Wi-Fi. Here, because other files make IDs as they load.
+      crypto.randomUUID ??= () => {
+        const bytes = crypto.getRandomValues(new Uint8Array(16));
+        // Version 4 and its variant, as the standard asks.
+        bytes[6] = (bytes[6] & 0x0f) | 0x40;
+        bytes[8] = (bytes[8] & 0x3f) | 0x80;
+        const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+        return hex.replace(/(.{8})(.{4})(.{4})(.{4})(.{12})/, "$1-$2-$3-$4-$5");
+      };
+    </script>
+    <script>
+      // Before anything is drawn, so that a dark theme does not start with a white flash.
+      (() => {
+        let theme;
+        try {
+          theme = JSON.parse(localStorage.getItem("motion.ui.v1") ?? "{}").theme;
+        } catch {}
+        const isDark = matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme =
+          theme === "light" || theme === "dark" ? theme : isDark ? "dark" : "light";
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

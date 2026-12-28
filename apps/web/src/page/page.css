@@ -1,0 +1,501 @@
+/* BlockNote pins this container to the screen. Here the whole app is pinned, see app.css. */
+.page-view.bn-scroll-container {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  overflow: hidden auto;
+}
+
+/* BlockNote only marks containers that are pinned themselves. */
+body:has(.motion-toolbar) .page-view.bn-scroll-container {
+  bottom: calc((44px + env(safe-area-inset-bottom, 0px)) / var(--bn-vv-scale, 1));
+  height: auto;
+}
+
+.page-view[hidden].bn-scroll-container {
+  display: none;
+}
+
+/* A 720px column with room beside it for the block buttons. */
+.page {
+  --page-edge: 96px;
+
+  box-sizing: border-box;
+  max-width: 912px;
+  margin-inline: auto;
+}
+
+.page-view[data-wide="true"] .page {
+  max-width: none;
+}
+
+.page-view[data-small="true"] .motion-editor .bn-editor {
+  font-size: 14px;
+}
+
+/* Cover */
+.cover {
+  position: relative;
+  height: 30vh;
+  max-height: 280px;
+  overflow: hidden;
+}
+
+.cover-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cover-fill[hidden] {
+  display: none;
+}
+
+.cover[data-moving="true"] {
+  cursor: grab;
+  touch-action: none;
+}
+
+.cover-buttons {
+  position: absolute;
+  right: max(12px, calc(50% - 360px));
+  bottom: 10px;
+  display: flex;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--motion-popup);
+  box-shadow: var(--motion-small-shadow);
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+
+.cover:is(:hover, :focus-within, [data-moving="true"]) .cover-buttons {
+  opacity: 1;
+}
+
+.cover-buttons button {
+  height: 26px;
+  padding: 0 9px;
+  border: 0;
+  background: none;
+  color: var(--motion-text-secondary);
+  font-size: 12px;
+}
+
+.cover-buttons button:hover {
+  background: var(--motion-hover);
+}
+
+.cover-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: #0f0f0fa6;
+  color: #ffffff;
+  font-size: 12px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.cover-picker,
+.emoji-picker {
+  width: 408px;
+}
+
+.cover-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 4px 12px 12px;
+}
+
+.cover-grid button {
+  height: 60px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cover-grid button:hover {
+  filter: brightness(0.92);
+}
+
+/* Icon, buttons and title */
+.page-head {
+  position: relative;
+  padding: 80px var(--page-edge) 0;
+}
+
+.page-head[data-icon="true"] {
+  padding-top: 48px;
+}
+
+.page-head[data-cover="true"] {
+  padding-top: 32px;
+}
+
+.page-head[data-cover="true"][data-icon="true"] {
+  padding-top: 0;
+}
+
+.big-icon {
+  display: flex;
+  margin: 0 0 4px 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+}
+
+.big-icon:not(:disabled):hover {
+  background: var(--motion-hover);
+}
+
+.big-icon .page-emoji {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+
+.page-head[data-cover="true"] .big-icon {
+  margin-top: -42px;
+}
+
+.page-controls {
+  display: flex;
+  height: 28px;
+  margin-bottom: 4px;
+}
+
+.page-controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--motion-text-secondary);
+  font-size: 14px;
+  line-height: 16.8px;
+  white-space: nowrap;
+}
+
+.page-controls button:hover {
+  background: var(--motion-hover);
+}
+
+@media (hover: hover) {
+  .page-controls button {
+    opacity: 0;
+    transition: opacity 0.1s;
+  }
+
+  .page-head:hover .page-controls button,
+  .page-controls:focus-within button {
+    opacity: 1;
+  }
+}
+
+.title {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 8px;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  font-family: inherit !important;
+  font-size: 40px !important;
+  font-weight: 700 !important;
+  line-height: 48px !important;
+  outline: none;
+  resize: none;
+  field-sizing: content;
+  overflow-wrap: anywhere;
+}
+
+.title::placeholder {
+  color: var(--motion-line);
+}
+
+.page-comments {
+  margin: 8px 8px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--app-sidebar-line);
+}
+
+.page-end {
+  min-height: 30vh;
+  cursor: text;
+}
+
+.damaged,
+.wait {
+  margin: 24px calc(var(--page-edge) + 8px);
+}
+
+.wait i {
+  display: block;
+  height: 16px;
+  margin-bottom: 14px;
+  border-radius: 6px;
+  background: var(--motion-hover);
+  animation: wait 1.6s ease-in-out infinite alternate;
+}
+
+.wait i:nth-child(2) {
+  width: 85%;
+}
+
+.wait i:nth-child(3) {
+  width: 60%;
+}
+
+@keyframes wait {
+  to {
+    opacity: 0.4;
+  }
+}
+
+.trash-note {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  padding: 8px;
+  background: #cd4945;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.trash-note button {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid #ffffff80;
+  border-radius: 6px;
+  background: none;
+}
+
+/* Pages named inside text */
+.page-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+}
+
+.page-name > :first-child {
+  color: var(--motion-icon-secondary);
+}
+
+.page-name > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.page-name[data-trashed="true"],
+.page-gone {
+  color: var(--motion-text-tertiary);
+}
+
+/* Emoji */
+.emoji-picker {
+  overflow: hidden;
+}
+
+.emoji-picker > .field {
+  width: calc(100% - 24px);
+  margin: 4px 12px;
+}
+
+.emoji-top {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 8px 0 12px;
+}
+
+.emoji-top b {
+  font-weight: 500;
+}
+
+.emoji-top .text-button {
+  color: var(--motion-text-secondary);
+  cursor: pointer;
+}
+
+.emoji-list {
+  height: 300px;
+  padding: 0 10px 8px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.emoji-list section {
+  content-visibility: auto;
+  contain-intrinsic-height: auto 600px;
+}
+
+.emoji-list .menu-title {
+  padding-inline: 4px;
+}
+
+.emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+}
+
+.emoji-grid button {
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.emoji-grid button:is(:hover, :focus-visible) {
+  background: var(--motion-hover);
+}
+
+/* Headings at the right edge */
+.outline {
+  position: fixed;
+  top: 50%;
+  right: 12px;
+  z-index: 10;
+  transform: translateY(-50%);
+}
+
+.outline-lines {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 12px 4px;
+}
+
+.outline-lines i {
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--motion-icon-tertiary);
+}
+
+.outline-lines i[data-level="2"] {
+  width: 12px;
+}
+
+.outline-lines i[data-level="3"] {
+  width: 7px;
+}
+
+.outline-list {
+  inset: 50% 0 auto auto;
+  visibility: hidden;
+  width: 224px;
+  padding: 6px;
+  opacity: 0;
+  transform: translateY(-50%) translateX(8px);
+  transition:
+    opacity 0.15s,
+    transform 0.15s,
+    visibility 0.15s;
+  animation: none;
+}
+
+.outline:is(:hover, :focus-within) .outline-list {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(-50%);
+}
+
+.outline-list .menu-row {
+  color: var(--motion-text-secondary);
+}
+
+@media (max-width: 1023px), (hover: none) {
+  .outline {
+    display: none;
+  }
+}
+
+.stage:has(.panel) .outline {
+  right: 397px;
+}
+
+@media (max-width: 767px) {
+  .page {
+    --page-edge: 22px;
+  }
+
+  .page-head {
+    padding-top: 12px;
+  }
+
+  .page-head[data-icon="true"] {
+    padding-top: 20px;
+  }
+
+  .title {
+    padding: 0 4px;
+    font-size: 28px !important;
+    line-height: 34px !important;
+  }
+
+  .page-controls {
+    height: 44px;
+    margin-left: -4px;
+  }
+
+  .page-controls button {
+    height: 44px;
+  }
+
+  .cover {
+    height: 22vh;
+  }
+
+  .cover-buttons {
+    opacity: 1;
+  }
+
+  .cover-buttons button {
+    height: 40px;
+  }
+
+  .page-comments {
+    margin-inline: 4px;
+  }
+
+  .emoji-grid {
+    grid-template-columns: repeat(8, 1fr);
+  }
+
+  .emoji-grid button {
+    height: 44px;
+    font-size: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wait i {
+    animation: none;
+  }
+
+  .outline-list {
+    transition: none;
+  }
+}

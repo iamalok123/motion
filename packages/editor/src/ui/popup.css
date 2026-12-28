@@ -1,0 +1,279 @@
+/* Small windows, menus and fields. Shared by the editor and the app around it. */
+.popup-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+}
+
+/* Without the browser's own look for something lifted above a window. */
+.popup-layer[popover] {
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+}
+
+.popup {
+  position: absolute;
+  box-sizing: border-box;
+  max-height: min(70vh, 560px);
+  overflow: auto;
+  border-radius: 10px;
+  background: var(--motion-popup);
+  box-shadow: var(--motion-popup-shadow);
+  color: var(--motion-text);
+  font-family: var(--motion-font);
+  font-size: 14px;
+  line-height: 20px;
+  outline: none;
+  transform-origin: top left;
+  animation: popup-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--motion-line) transparent;
+}
+
+@keyframes popup-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.popup button,
+.popup input,
+.popup textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.popup .lucide {
+  flex: none;
+  stroke-width: 1.6;
+}
+
+.menu {
+  min-width: 220px;
+  padding: 4px;
+}
+
+.menu hr {
+  height: 1px;
+  margin: 4px 8px;
+  border: 0;
+  background: var(--motion-line-soft);
+}
+
+.menu-title {
+  margin: 0;
+  padding: 8px 8px 4px;
+  color: var(--motion-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.menu-empty {
+  margin: 0;
+  padding: 8px 12px;
+  color: var(--motion-text-tertiary);
+}
+
+.menu-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 28px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+}
+
+.menu-row:is(:hover, :focus) {
+  background: var(--motion-hover);
+}
+
+.menu-row:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--motion-line);
+}
+
+.menu-row[data-danger="true"]:is(:hover, :focus) {
+  color: var(--motion-red-text);
+}
+
+.menu-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menu-row kbd,
+.menu-detail {
+  color: var(--motion-text-tertiary);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.menu-more {
+  color: var(--motion-icon-tertiary);
+}
+
+.switch {
+  position: relative;
+  flex: none;
+  width: 26px;
+  height: 14px;
+  border: 2px solid transparent;
+  border-radius: 9px;
+  background: var(--motion-line);
+  transition: background-color 0.2s;
+}
+
+.switch::after {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 7px;
+  background: #ffffff;
+  transition: transform 0.2s;
+}
+
+.switch[data-on="true"] {
+  background: var(--motion-focus);
+}
+
+.switch[data-on="true"]::after {
+  transform: translateX(12px);
+}
+
+.field {
+  box-sizing: border-box;
+  width: 100%;
+  height: 28px;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--motion-hover);
+  box-shadow: inset 0 0 0 1px var(--motion-line);
+  outline: none;
+}
+
+.field:focus {
+  box-shadow:
+    inset 0 0 0 1px var(--motion-focus),
+    0 0 0 2px var(--motion-selected);
+}
+
+.field::placeholder {
+  color: var(--motion-text-tertiary);
+}
+
+.picker,
+.language-picker {
+  width: 280px;
+  overflow: hidden;
+}
+
+.picker .field,
+.language-picker .field {
+  width: calc(100% - 16px);
+  margin: 8px 8px 4px;
+}
+
+.picker-list {
+  max-height: 320px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.main-button,
+.danger-button {
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.main-button {
+  background: var(--motion-focus);
+  color: #ffffff !important;
+}
+
+.main-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* On a phone, windows come up from the bottom and rows are tall enough for a finger. */
+@media (max-width: 767px) {
+  .popup-layer,
+  .popup-layer[popover] {
+    background: var(--motion-scrim);
+    animation: popup-fade 0.2s;
+  }
+
+  .popup {
+    inset: auto 0 var(--keyboard, 0px) !important;
+    width: auto !important;
+    max-height: min(75dvh, 100dvh - var(--keyboard, 0px) - 24px);
+    padding-block: 8px max(12px, env(safe-area-inset-bottom));
+    border-radius: 16px 16px 0 0;
+    font-size: 16px;
+    animation: popup-up 0.27s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .popup .menu-row {
+    min-height: 44px;
+    padding-inline: 14px;
+    gap: 12px;
+  }
+
+  .popup .field {
+    height: 40px;
+    font-size: 16px;
+  }
+
+  .picker-list {
+    max-height: 50dvh;
+  }
+}
+
+@keyframes popup-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes popup-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popup,
+  .popup-layer {
+    animation: none;
+  }
+
+  .switch,
+  .switch::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+coverage/
+.env*
+!.env.example
+.dev.vars
+.local/
+*.tsbuildinfo
+*.log
+.DS_Store
+.wrangler/
+worker-configuration.d.ts

@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "motion",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "../web/dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"],
+  },
+  "d1_databases": [
+    // There is no database_id on purpose: the first deploy creates the database, and later ones
+    // find it by its name. So every copy of this project uses a database of its own.
+    // The preview id only names the storage on this computer.
+    {
+      "binding": "DB",
+      "database_name": "motion",
+      "preview_database_id": "local",
+    },
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "ACCOUNTS", "class_name": "Accounts" },
+      { "name": "WORKSPACES", "class_name": "WorkspaceObject" },
+    ],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Accounts", "WorkspaceObject"] }],
+  "dev": { "port": 8787 },
+}

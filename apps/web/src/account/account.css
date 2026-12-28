@@ -1,0 +1,205 @@
+.account {
+  width: 400px;
+  padding: 24px;
+  line-height: 20px;
+}
+
+.account > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.account > header h2 {
+  margin: 0;
+  font-size: 18px;
+  text-wrap: balance;
+}
+
+.account p {
+  margin: 8px 0 16px;
+  color: var(--motion-text-secondary);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.account p b {
+  color: var(--motion-text);
+  font-weight: 500;
+}
+
+.account p.account-problem {
+  margin: 0;
+  color: var(--motion-red-text);
+}
+
+.account > .account-problem {
+  margin-bottom: 12px !important;
+}
+
+.account-form,
+.account-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.account-choices .text-button {
+  justify-content: center;
+}
+
+.account-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.account-field label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.account-field small,
+.account-row small {
+  color: var(--motion-text-secondary);
+  font-size: 12px;
+}
+
+.account .field {
+  height: 36px;
+  font-size: 15px;
+}
+
+.account :is(.main-button, .danger-button, .google-button, .account-out) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  margin: 0;
+  font-weight: 500;
+}
+
+:is(.google-button, .account-out) {
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--motion-text);
+  box-shadow: inset 0 0 0 1px var(--motion-line);
+  transition: background-color 0.1s;
+}
+
+.google-button {
+  width: 100%;
+}
+
+:is(.google-button, .account-out):hover {
+  background: var(--motion-hover);
+}
+
+.account button:disabled {
+  opacity: 0.5;
+}
+
+.account-or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+  color: var(--motion-text-tertiary);
+  font-size: 12px;
+}
+
+.account-or::before,
+.account-or::after {
+  flex: 1;
+  height: 1px;
+  background: var(--motion-line);
+  content: "";
+}
+
+.account-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px -8px 0;
+}
+
+.account-links .text-button {
+  color: var(--motion-text-secondary);
+}
+
+.account-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.account-square {
+  display: block;
+  width: 176px;
+  margin: 0 auto 12px;
+  border-radius: 8px;
+  /* Cameras need dark on light, also in the dark theme. */
+  background: #fff;
+}
+
+.account-key {
+  display: block;
+  margin-bottom: 16px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.account-codes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--motion-gray-background);
+  font-family: var(--motion-font-mono, monospace);
+  list-style: none;
+}
+
+.account-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--motion-line-soft);
+}
+
+.account-row > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.account-row b {
+  font-weight: 500;
+}
+
+.account-row .text-button {
+  margin-right: -8px;
+}
+
+.account-row + .account-choices {
+  padding-top: 14px;
+  border-top: 1px solid var(--motion-line-soft);
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  .account .field {
+    height: 44px;
+    /* Smaller text makes the browser zoom in. */
+    font-size: 16px;
+  }
+
+  .account
+    :is(.main-button, .danger-button, .google-button, .account-out, .text-button, .account-check) {
+    min-height: 44px;
+  }
+}

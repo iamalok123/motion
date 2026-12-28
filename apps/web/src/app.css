@@ -1,0 +1,120 @@
+:root {
+  color-scheme: light;
+  --app-sidebar: #f9f8f7;
+  --app-sidebar-line: #f0efed;
+  --app-row: #5f5e59;
+  --app-label: #7d7a75;
+  --app-hint: #a19e99;
+  --app-selected: #0000000a;
+  --app-button: #2783de;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --app-sidebar: #202020;
+  --app-sidebar-line: #2c2c2b;
+  --app-row: #bcbab6;
+  --app-label: #a19e99;
+  --app-hint: #7d7a75;
+  --app-selected: #ffffff0e;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--motion-page);
+  color: var(--motion-text);
+  font-family: var(--motion-font);
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app button,
+.app input,
+.app textarea,
+.app select {
+  color: inherit;
+  font: inherit;
+}
+
+.app button:not([class^="bn-"], [class*=" bn-"], [class^="mantine-"]) {
+  cursor: pointer;
+}
+
+.app :is(button, a, [role="button"], [role="treeitem"] a):focus-visible {
+  outline: 2px solid var(--motion-focus);
+  outline-offset: -1px;
+}
+
+.app .lucide {
+  flex: none;
+  stroke-width: 1.6;
+}
+
+.app {
+  display: flex;
+  height: 100%;
+}
+
+/* On a phone, only the part above the keyboard. BlockNote measures it. */
+@media (pointer: coarse) {
+  .app {
+    position: fixed;
+    top: var(--bn-vv-top, 0);
+    left: var(--bn-vv-left, 0);
+    width: var(--bn-vv-width, 100%);
+    height: var(--bn-vv-height, 100dvh);
+  }
+}
+
+.side {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.stage {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.pages {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.status {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0;
+  padding: 12px 16px;
+  background: #fbecdd;
+  color: #4a2f16;
+}
+
+.space {
+  flex: 1;
+}
+
+.typing-readout {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 400;
+  margin: 0;
+  padding: 4px 8px;
+  background: #37352f;
+  color: #ffffff;
+  font-size: 12px;
+  pointer-events: none;
+}

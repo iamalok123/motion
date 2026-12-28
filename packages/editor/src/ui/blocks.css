@@ -1,0 +1,714 @@
+/* Blocks. Each block is a box 4px outside its text, which starts at its top + 8px. */
+.motion-editor {
+  position: relative;
+}
+
+.motion-editor .bn-editor {
+  padding-inline: 22px;
+  color: var(--motion-text);
+  font-size: 16px;
+  line-height: 24px;
+  caret-color: var(--motion-text);
+}
+
+.motion-editor ::selection {
+  background: #2383e247;
+}
+
+.motion-editor .bn-block-outer {
+  line-height: inherit;
+}
+
+.motion-editor .bn-block {
+  border-radius: 6px;
+}
+
+.motion-editor .bn-block-outer .bn-block-content {
+  box-sizing: border-box;
+  padding: 8px 4px;
+  border-radius: 6px;
+  transition: none;
+}
+
+.motion-editor .bn-block-content.ProseMirror-selectednode > *::after,
+.motion-editor .ProseMirror-selectednode > .bn-block-content > *::after {
+  border-radius: 6px;
+}
+
+.motion-editor .bn-block-group .bn-block-group {
+  margin-inline-start: 32px;
+}
+
+/* No line beside nested blocks. */
+.motion-editor .bn-block-group .bn-block-group .bn-block-outer::before {
+  content: none !important;
+}
+
+.motion-editor .bn-has-placeholder.bn-block-content::after,
+.motion-editor .bn-has-placeholder > .bn-block-content::after {
+  color: inherit;
+  font-style: normal;
+  opacity: 0.375;
+}
+
+/* Headings */
+.motion-editor .bn-block-outer .bn-block-content.bn-block-content[data-content-type="heading"] {
+  padding-top: 32px;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 39px;
+}
+
+.motion-editor
+  .bn-block-outer
+  .bn-block-content.bn-block-content[data-content-type="heading"][data-level="2"] {
+  padding-top: 28px;
+  font-size: 24px;
+  line-height: 31.2px;
+}
+
+.motion-editor
+  .bn-block-outer
+  .bn-block-content.bn-block-content[data-content-type="heading"][data-level="3"] {
+  padding-top: 24px;
+  font-size: 20px;
+  line-height: 26px;
+}
+
+.motion-editor [data-content-type="heading"] .bn-inline-content {
+  margin: 0;
+  font: inherit;
+  text-wrap: pretty;
+}
+
+/* Lists: a marker 24px wide, then the text 6px further on. */
+.motion-editor .bn-block-outer .bn-block-content[data-content-type="bulletListItem"],
+.motion-editor .bn-block-outer .bn-block-content[data-content-type="numberedListItem"] {
+  min-height: 35px;
+  padding-bottom: 3px;
+}
+
+.motion-editor .bn-block-content[data-content-type="bulletListItem"]::before,
+.motion-editor .bn-block-content[data-content-type="numberedListItem"]::before {
+  flex: none;
+  box-sizing: border-box;
+  min-width: 24px;
+  height: auto;
+  margin-inline-end: 6px;
+  padding: 0;
+  transition: none;
+  white-space: nowrap;
+}
+
+.motion-editor .bn-block-content[data-content-type="bulletListItem"]::before {
+  font-family: Arial, sans-serif;
+  font-size: 24px;
+  line-height: 22px;
+}
+
+.motion-editor .bn-block-content[data-content-type="numberedListItem"]::before {
+  font-variant-numeric: tabular-nums;
+}
+
+/* To-do */
+.motion-editor .bn-block-outer .bn-block-content[data-content-type="checkListItem"] {
+  min-height: 40px;
+}
+
+.motion-editor .bn-block-content[data-content-type="checkListItem"] > div:has(> input) {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-inline-end: 6px;
+}
+
+.motion-editor .bn-block-content[data-content-type="checkListItem"] input {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1.25px solid var(--motion-icon);
+  border-radius: 2px;
+  appearance: none;
+  transition:
+    background-color 200ms ease-out,
+    border-color 200ms ease-out;
+}
+
+.motion-editor .bn-block-content[data-content-type="checkListItem"] input:hover {
+  background-color: var(--motion-hover);
+}
+
+.motion-editor .bn-block-content[data-content-type="checkListItem"] input:checked {
+  border-color: var(--motion-accent);
+  background: var(--motion-accent)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 7.5l3 3 6-7'/%3E%3C/svg%3E")
+    center / 14px no-repeat;
+}
+
+.motion-editor .bn-block-content[data-content-type="checkListItem"] input:focus-visible {
+  outline: 2px solid var(--motion-focus);
+  outline-offset: 2px;
+}
+
+.motion-editor
+  .bn-block-content[data-content-type="checkListItem"][data-checked="true"]
+  .bn-inline-content {
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+  opacity: 0.7;
+}
+
+/* Toggle */
+.motion-editor .bn-toggle-frame {
+  align-items: start;
+  border-radius: 6px;
+}
+
+.motion-editor .bn-toggle-frame > .bn-toggle-slot > .bn-block-content {
+  min-height: 40px;
+  padding-inline-start: 6px;
+}
+
+.motion-editor .bn-toggle-frame > .bn-toggle-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: 8px 0 8px 4px;
+  padding: 0;
+  border-radius: 4px;
+  color: inherit;
+  transform: none;
+  transition: background-color 20ms ease-in;
+}
+
+.motion-editor .bn-toggle-button > svg {
+  display: none;
+}
+
+.motion-editor .bn-toggle-button::before {
+  content: "";
+  width: 12.8px;
+  height: 12.8px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 2.2v11.6a1.2 1.2 0 0 0 1.9 1l8.4-5.8a1.2 1.2 0 0 0 0-2L5.4 1.2a1.2 1.2 0 0 0-1.9 1z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transition: transform 200ms ease-out;
+}
+
+.motion-editor .bn-toggle-button[aria-expanded="true"]::before {
+  transform: rotate(90deg);
+}
+
+.motion-editor .bn-toggle-add-block-button {
+  margin-inline-start: 32px;
+  padding: 8px 4px;
+  color: var(--motion-text-tertiary);
+  line-height: 24px;
+}
+
+/* Quote */
+.motion-editor [data-content-type="quote"] blockquote {
+  flex: 1;
+  padding-inline: 22px 14px;
+  border-inline-start: 3px solid currentColor;
+  color: inherit;
+}
+
+/* Divider */
+.motion-editor .bn-block-outer .bn-block-content[data-content-type="divider"] {
+  height: 13px;
+  padding-block: 6px;
+}
+
+.motion-editor [data-content-type="divider"] hr {
+  margin: 0;
+}
+
+/* Callout. A colour fills the box, not the space around it. */
+.motion-editor .bn-block.bn-block:has(> .node-callout),
+.motion-editor .bn-block-outer .bn-block-content[data-content-type="callout"] {
+  background-color: transparent;
+}
+
+.motion-callout {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--motion-callout, var(--motion-surface));
+}
+
+.motion-callout-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 8px;
+  font-size: 21px;
+  line-height: 1;
+  user-select: none;
+}
+
+.motion-callout-text {
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+}
+
+.motion-editor [data-content-type="callout"][data-background-color="gray"] {
+  --motion-callout: var(--motion-gray-background);
+}
+
+.motion-editor [data-content-type="callout"][data-background-color="brown"] {
+  --motion-callout: var(--motion-brown-background);
+}
+
+.motion-editor [data-content-type="callout"][data-background-color="orange"] {
+  --motion-callout: var(--motion-orange-background);
+}
+
+.motion-editor [data-content-type="callout"][data-background-color="yellow"] {
+  --motion-callout: var(--motion-yellow-background);
+}
+
+.motion-editor [data-content-type="callout"][data-background-color="green"] {
+  --motion-callout: var(--motion-green-background);
+}
+
+.motion-editor [data-content-type="callout"][data-background-color="blue"] {
+  --motion-callout: var(--motion-blue-background);
+}
+
+.motion-editor [data-content-type="callout"][data-background-color="purple"] {
+  --motion-callout: var(--motion-purple-background);
+}
+
+.motion-editor [data-content-type="callout"][data-background-color="pink"] {
+  --motion-callout: var(--motion-pink-background);
+}
+
+.motion-editor [data-content-type="callout"][data-background-color="red"] {
+  --motion-callout: var(--motion-red-background);
+}
+
+/* Code. An empty block would otherwise have nothing to press. */
+.motion-editor .bn-block-outer .bn-block-content[data-content-type="codeBlock"] {
+  background: none;
+  color: inherit;
+}
+
+.motion-editor [data-content-type="codeBlock"] > pre {
+  box-sizing: border-box;
+  padding: 36px 22px;
+  border-radius: 10px;
+  background: var(--motion-tint);
+  font-size: 13.6px;
+  line-height: 20.4px;
+}
+
+.motion-editor [data-content-type="codeBlock"] code {
+  display: block;
+  width: 100%;
+  font-family: var(--motion-code-font);
+}
+
+/* Long lines go on to the side, unless the block wraps them. */
+.motion-editor .bn-editor [data-content-type="codeBlock"] > pre {
+  overflow-x: auto;
+  white-space: pre;
+  scrollbar-width: thin;
+  scrollbar-color: var(--motion-line) transparent;
+}
+
+.motion-editor .bn-editor [data-content-type="codeBlock"] code {
+  width: max-content;
+  min-width: 100%;
+  white-space: inherit;
+  tab-size: 2;
+}
+
+.motion-editor .bn-editor [data-content-type="codeBlock"][data-wrap="true"] > pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.motion-editor .bn-editor [data-content-type="codeBlock"][data-wrap="true"] code {
+  width: 100%;
+}
+
+.motion-code-controls {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  display: flex;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--motion-popup);
+  box-shadow: 0 0 0 1px var(--motion-line-soft);
+  user-select: none;
+}
+
+@media (hover: hover) {
+  .motion-code-controls {
+    opacity: 0;
+    transition: opacity 0.1s;
+  }
+
+  .bn-block-content:hover > .motion-code-controls,
+  .motion-code-controls:focus-within {
+    opacity: 1;
+  }
+}
+
+.motion-code-controls button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 25px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: var(--motion-text-secondary);
+  font: 12px/1 var(--motion-font);
+  cursor: pointer;
+}
+
+.motion-code-controls button:hover {
+  background: var(--motion-hover);
+}
+
+.motion-code-controls button:focus-visible {
+  outline: 2px solid var(--motion-focus);
+  outline-offset: -2px;
+}
+
+.motion-code-controls svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.motion-code-controls [data-code="language"]::before {
+  content: var(--motion-language, "Plain text");
+  margin-right: 3px;
+}
+
+.motion-code-controls [data-code="language"] svg {
+  width: 12px;
+  height: 12px;
+}
+
+[data-wrap="true"] > .motion-code-controls [data-code="wrap"] {
+  color: var(--motion-accent);
+}
+
+.motion-editor .token:is(.code-comment, .code-prolog, .code-doctype, .code-cdata, .code-shebang) {
+  color: var(--motion-code-comment);
+}
+
+.motion-editor .token:is(.code-keyword, .code-atrule, .code-attr-value, .code-important) {
+  color: var(--motion-code-keyword);
+}
+
+.motion-editor .token:is(.code-class-name, .code-function) {
+  color: var(--motion-code-name);
+}
+
+.motion-editor .token.code-punctuation {
+  color: var(--motion-code-punctuation);
+}
+
+.motion-editor .token:is(.code-operator, .code-entity, .code-url) {
+  color: var(--motion-code-operator);
+}
+
+.motion-editor
+  .token:is(
+    .code-number,
+    .code-boolean,
+    .code-property,
+    .code-tag,
+    .code-constant,
+    .code-symbol,
+    .code-deleted,
+    .code-macro
+  ) {
+  color: var(--motion-code-number);
+}
+
+.motion-editor
+  .token:is(
+    .code-string,
+    .code-char,
+    .code-selector,
+    .code-attr-name,
+    .code-builtin,
+    .code-inserted
+  ) {
+  color: var(--motion-code-string);
+}
+
+.motion-editor .token:is(.code-regex, .code-variable) {
+  color: var(--motion-orange-text);
+}
+
+/* Pages, days and databases inside text */
+.motion-editor .bn-block-content:is([data-content-type="page"], [data-content-type="database"]) {
+  width: 100%;
+}
+
+.motion-page-link {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 24px;
+  border-radius: 6px;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.motion-page-link:hover {
+  background: var(--motion-hover);
+}
+
+.motion-page-link .page-name > span:last-child,
+.motion-mention-page .page-name > span:last-child {
+  text-decoration: underline;
+  text-decoration-color: var(--motion-link-line);
+  text-underline-offset: 3px;
+}
+
+.motion-mention-page {
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.motion-mention-page .page-name {
+  gap: 3px;
+  vertical-align: bottom;
+}
+
+.motion-mention-date {
+  color: var(--motion-text-secondary);
+}
+
+.motion-database {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Images and files */
+.motion-editor .bn-visual-media {
+  border-radius: 4px;
+}
+
+.motion-editor .bn-file-block-content-wrapper {
+  max-width: 100%;
+}
+
+.motion-editor .bn-add-file-button,
+.motion-editor .bn-file-name-with-icon {
+  border-radius: 10px;
+  background: var(--motion-hover);
+  color: var(--motion-text-secondary);
+  font-size: 14px;
+}
+
+/* Table */
+.motion-editor .bn-editor [data-content-type="table"] .tableWrapper {
+  padding: 0;
+}
+
+.motion-editor .bn-editor [data-content-type="table"] :is(th, td) > p {
+  min-height: 20px;
+  margin: 0;
+  font-weight: inherit;
+  line-height: 20px;
+}
+
+.motion-editor [data-content-type="table"] :is(th, td) {
+  min-width: 120px;
+  padding: 7px 9px;
+  border: 1px solid var(--motion-line);
+  line-height: 20px;
+}
+
+.motion-editor .bn-editor [data-content-type="table"] th {
+  background-color: var(--motion-table-header);
+  font-weight: 500;
+}
+
+/* Inside text */
+.motion-editor .bn-inline-content :not(pre) > code,
+.motion-editor .bn-inline-content:not(pre code) code {
+  padding: 2.72px 5.44px;
+  border-radius: 4px;
+  background: var(--motion-hover);
+  color: var(--motion-red-text);
+  font-family: var(--motion-code-font);
+  font-size: 85%;
+}
+
+.motion-editor .bn-inline-content a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--motion-link-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  opacity: 0.7;
+}
+
+.motion-editor .prosemirror-dropcursor-block {
+  height: 4px !important;
+  border-radius: 2px;
+  background-color: color-mix(in srgb, var(--motion-focus) 43%, transparent) !important;
+}
+
+/* A computer has room for the buttons beside a 720px column. */
+@media (pointer: fine) {
+  .motion-editor .bn-editor {
+    padding-inline: 100px;
+  }
+}
+
+@media (pointer: fine) and (max-width: 700px) {
+  .motion-editor .bn-editor {
+    padding-inline: 60px 22px;
+  }
+}
+
+/* On a phone, text is a little tighter. */
+@media (pointer: coarse) {
+  .motion-editor .bn-editor {
+    line-height: 22px;
+  }
+
+  .motion-editor .bn-block-outer .bn-block-content.bn-block-content[data-content-type="heading"] {
+    font-size: 24px;
+    line-height: 31.2px;
+  }
+
+  .motion-editor
+    .bn-block-outer
+    .bn-block-content.bn-block-content[data-content-type="heading"][data-level="2"] {
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .motion-editor
+    .bn-block-outer
+    .bn-block-content.bn-block-content[data-content-type="heading"][data-level="3"] {
+    font-size: 18.72px;
+    line-height: 24.336px;
+  }
+
+  .motion-editor [data-content-type="codeBlock"] > pre {
+    line-height: 22px;
+  }
+
+  /* On a phone: the language and one menu, always in sight. */
+  .motion-code-controls :is([data-code="copy"], [data-code="wrap"]) {
+    display: none;
+  }
+
+  .motion-code-controls button {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  .motion-code-controls button::after {
+    content: "";
+    position: absolute;
+    inset: -8px 0;
+  }
+
+  .motion-code-controls {
+    overflow: visible;
+  }
+
+  /* Checkboxes and toggles stay small, but a finger gets the row and the margin too. */
+  .motion-editor .bn-block-content[data-content-type="checkListItem"] input::after,
+  .motion-editor .bn-toggle-frame > .bn-toggle-button::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: calc(50% - 18px);
+    width: 54px;
+    height: 40px;
+    transform: translateY(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-editor .bn-toggle-button::before {
+    transition: none;
+  }
+}
+
+/* Whole blocks that are selected, and the rectangle that selects them */
+.motion-editor .bn-block-outer.is-chosen {
+  position: relative;
+}
+
+.motion-editor .bn-block-outer.is-chosen::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: 6px;
+  background: var(--motion-selected);
+  content: "";
+  pointer-events: none;
+}
+
+/* Round like the code inside it, with the same distance on every side. */
+.motion-editor
+  .is-chosen:has(> .bn-block > .bn-block-content[data-content-type="codeBlock"])::after {
+  border-radius: 14px;
+}
+
+.motion-marquee {
+  position: fixed;
+  z-index: 20;
+  background: var(--motion-selected);
+  pointer-events: none;
+}
+
+.motion-chosen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  outline: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-selecting="true"] {
+  cursor: default;
+  user-select: none;
+}
+
+[data-selecting="true"] * {
+  cursor: inherit !important;
+}
+
+[data-selecting="true"] .bn-side-menu {
+  visibility: hidden;
+}

@@ -1,0 +1,406 @@
+/* The phone's toolbar, sheets and handle. Toolbar and sheets sit outside the editor in the page. */
+@keyframes motion-toolbar-in {
+  from {
+    opacity: 0;
+    transform: translateY(44px);
+  }
+}
+
+/* 44px is easy to hit. */
+.motion-toolbar {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  background: var(--motion-bar);
+  box-shadow: var(--motion-bar-shadow);
+  color: var(--motion-text);
+  font-family: var(--motion-font);
+  animation: motion-toolbar-in 120ms ease-out;
+}
+
+/* BlockNote leaves 48px for its own toolbar. */
+.bn-scroll-container[data-bn-mobile-toolbar] {
+  height: calc(
+    var(--bn-vv-height, 100dvh) - (44px + env(safe-area-inset-bottom, 0px)) / var(--bn-vv-scale, 1)
+  );
+}
+
+.motion-toolbar-scroll {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+
+.motion-toolbar-group {
+  display: flex;
+  flex: none;
+}
+
+.motion-toolbar-group:not(:last-child) {
+  border-inline-end: 1px solid var(--motion-line-soft);
+}
+
+.motion-toolbar-button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 100%;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: var(--motion-icon);
+  font: 500 15px/1 var(--motion-font);
+  white-space: nowrap;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 20ms ease-in;
+}
+
+.motion-toolbar-button:active {
+  background: var(--motion-hover);
+}
+
+.motion-toolbar-button[aria-pressed="true"] {
+  color: var(--motion-accent);
+}
+
+.motion-toolbar-button[aria-disabled="true"] {
+  opacity: 0.35;
+}
+
+.motion-toolbar-button:focus-visible {
+  outline: 2px solid var(--motion-focus);
+  outline-offset: -2px;
+}
+
+.motion-toolbar-more {
+  margin-inline: 2px -4px;
+  color: var(--motion-icon-tertiary);
+}
+
+.motion-toolbar-hide {
+  border-inline-start: 1px solid var(--motion-line-soft);
+}
+
+.motion-letter {
+  font-size: 17px;
+}
+
+.motion-letter.is-bold {
+  font-weight: 700;
+}
+
+.motion-letter.is-italic {
+  font-style: italic;
+  font-weight: 600;
+}
+
+.motion-letter.is-underline {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.motion-letter.is-strike {
+  text-decoration: line-through;
+}
+
+.motion-letter.is-code {
+  font-family: var(--motion-code-font);
+  font-size: 14px;
+}
+
+/* Covers what is visible above the keyboard, using BlockNote's measurements. */
+.motion-sheet-layer {
+  position: fixed;
+  z-index: 1000;
+  top: var(--bn-vv-top, 0);
+  left: var(--bn-vv-left, 0);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: var(--bn-vv-width, 100vw);
+  height: var(--bn-vv-height, 100dvh);
+  overflow: hidden;
+  color: var(--motion-text);
+  font-family: var(--motion-font);
+}
+
+.motion-sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--motion-scrim);
+  touch-action: none;
+  animation: motion-fade-in 200ms ease;
+}
+
+.motion-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 560px;
+  /* Leaves a strip above it to tap, which closes it. */
+  max-height: calc(100% - 56px);
+  margin-inline: auto;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  overflow: hidden;
+  border-radius: 10px 10px 0 0;
+  outline: none;
+  background: var(--motion-surface);
+  animation: motion-sheet-in 200ms ease;
+}
+
+.motion-sheet.is-tall {
+  height: 100%;
+  max-height: none;
+}
+
+@keyframes motion-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes motion-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes motion-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes motion-sheet-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+.motion-sheet-layer.is-closing {
+  pointer-events: none;
+}
+
+.motion-sheet-layer.is-closing .motion-sheet-backdrop {
+  animation: motion-fade-out 200ms ease forwards;
+}
+
+.motion-sheet-layer.is-closing .motion-sheet {
+  animation: motion-sheet-out 200ms ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-toolbar,
+  .motion-sheet,
+  .motion-sheet-backdrop {
+    animation: none;
+  }
+}
+
+.motion-sheet-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  box-shadow: 0 1px 0 var(--motion-line-soft);
+}
+
+.motion-sheet-header h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.motion-sheet-header button {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--motion-accent);
+  font: 500 16px/20px var(--motion-font);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.motion-sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.motion-sheet.is-tall .motion-sheet-body {
+  padding-bottom: 28px;
+}
+
+.motion-sheet-heading {
+  margin: 0;
+  padding: 28px 16px 8px;
+  color: var(--motion-text-secondary);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.motion-sheet-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.motion-sheet-row {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 45px;
+  padding: 0 16px;
+  border: 0;
+  border-bottom: 1px solid var(--motion-line-soft);
+  background: var(--motion-popup);
+  color: inherit;
+  font: 16px/19.2px var(--motion-font);
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.motion-sheet-row:active {
+  background: linear-gradient(var(--motion-hover), var(--motion-hover)) var(--motion-popup);
+}
+
+.motion-sheet-row > svg:first-child {
+  flex: none;
+  margin-inline: 2px 14px;
+  color: var(--motion-icon);
+}
+
+.motion-sheet-row > .motion-swatch {
+  margin-inline-end: 12px;
+}
+
+.motion-sheet-label {
+  flex: 1;
+}
+
+.motion-sheet-hint {
+  color: var(--motion-text-tertiary);
+  font-size: 13px;
+}
+
+.motion-sheet button:focus-visible,
+.motion-link input:focus-visible {
+  outline: 2px solid var(--motion-focus);
+  outline-offset: -2px;
+}
+
+.motion-link {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+}
+
+.motion-link input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--motion-line);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: 16px;
+}
+
+.motion-link p {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: 14px;
+}
+
+.motion-link-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.motion-link-buttons button {
+  flex: 1;
+  height: 48px;
+  border: 1px solid var(--motion-line);
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.motion-link-buttons button[type="submit"] {
+  border-color: transparent;
+  background: var(--motion-accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.motion-handle-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.motion-handle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--motion-icon-tertiary);
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.motion-handle[hidden],
+.motion-drop-line[hidden] {
+  display: none;
+}
+
+.motion-handle:active,
+.motion-handle.is-dragging {
+  background: var(--motion-hover);
+}
+
+.motion-handle:focus-visible {
+  outline: 2px solid var(--motion-focus);
+  outline-offset: -2px;
+}
+
+.motion-drop-line {
+  position: absolute;
+  top: -2px;
+  right: 22px;
+  left: 22px;
+  height: 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--motion-focus) 43%, transparent);
+}

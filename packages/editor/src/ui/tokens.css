@@ -1,0 +1,199 @@
+/* Motion's colours, light and dark. */
+:root {
+  --motion-font:
+    ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI",
+    Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif,
+    "Segoe UI Emoji", "Segoe UI Symbol";
+  --motion-code-font: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", monospace;
+  --motion-accent: #2783de;
+  --motion-focus: #2383e2;
+  --motion-selected: #2383e224;
+  --motion-page: #ffffff;
+  --motion-surface: #f9f8f7;
+  --motion-popup: #ffffff;
+  --motion-bar: #ffffff;
+  --motion-text: #2c2c2b;
+  --motion-text-secondary: #7d7a75;
+  --motion-text-tertiary: #a19e99;
+  --motion-icon: #383836;
+  --motion-icon-secondary: #8e8b86;
+  --motion-icon-tertiary: #ada9a3;
+  --motion-line: #1c13011c;
+  --motion-line-soft: #2a1c0012;
+  --motion-hover: #211b170d;
+  --motion-tint: #42230308;
+  --motion-table-header: #f7f6f3;
+  --motion-link-line: #37352f66;
+  --motion-scrim: #0f0f0f99;
+  --motion-popup-shadow:
+    0 20px 24px 0 #1919190d, 0 5px 8px 0 #19191907, 0 0 0 1px var(--motion-line-soft);
+  --motion-small-shadow:
+    0 8px 12px 0 #19191907, 0 2px 6px 0 #19191907, 0 0 0 1px var(--motion-line-soft);
+  --motion-bar-shadow: 0 -1px 0 1px #0f0f0f0d, 0 -3px 6px #0f0f0f1a;
+  --motion-gray-text: #7d7a75;
+  --motion-gray-background: #f0efed;
+  --motion-gray-border: #1c13011c;
+  --motion-brown-text: #9f765a;
+  --motion-brown-background: #f5ede9;
+  --motion-brown-border: #7f330028;
+  --motion-orange-text: #d27b2d;
+  --motion-orange-background: #fbebde;
+  --motion-orange-border: #c4580034;
+  --motion-yellow-text: #cb9434;
+  --motion-yellow-background: #f9f3dc;
+  --motion-yellow-border: #d19c0048;
+  --motion-green-text: #50946e;
+  --motion-green-background: #e8f1ec;
+  --motion-green-border: #00602628;
+  --motion-blue-text: #387dc9;
+  --motion-blue-background: #e5f2fc;
+  --motion-blue-border: #0076d934;
+  --motion-purple-text: #9a6bb4;
+  --motion-purple-background: #f3ebf9;
+  --motion-purple-border: #5c00a324;
+  --motion-pink-text: #c14c8a;
+  --motion-pink-background: #fae9f1;
+  --motion-pink-border: #b7004e27;
+  --motion-red-text: #cf5148;
+  --motion-red-background: #fce9e7;
+  --motion-red-border: #ce18002a;
+  --motion-comment: #fef2c4;
+  --motion-comment-line: #f0c94c;
+  --motion-code-comment: #708090;
+  --motion-code-keyword: #0077aa;
+  --motion-code-name: #dd4a68;
+  --motion-code-punctuation: #999999;
+  --motion-code-operator: #9a6e3a;
+  --motion-code-number: #990055;
+  --motion-code-string: #669900;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --motion-page: #191919;
+  --motion-surface: #202020;
+  --motion-popup: #252525;
+  --motion-bar: #272829;
+  --motion-text: #f0efed;
+  --motion-text-secondary: #ada9a3;
+  --motion-text-tertiary: #7d7a75;
+  --motion-icon: #e6e5e3;
+  --motion-icon-secondary: #ada9a3;
+  --motion-icon-tertiary: #7d7a75;
+  --motion-line: #ffffeb1a;
+  --motion-line-soft: #fffff315;
+  --motion-hover: #ffffff0e;
+  --motion-tint: #fcfcfc08;
+  --motion-table-header: #ffffff08;
+  --motion-link-line: #ffffff48;
+  --motion-scrim: #0f0f0fcc;
+  --motion-popup-shadow: 0 0 0 1px #383836, 0 14px 28px -6px #19191933, 0 2px 4px -1px #1919191e;
+  --motion-small-shadow: 0 0 0 1px #383836, 0 4px 12px -2px #19191914;
+  --motion-bar-shadow: 0 -1px 0 1px #ffffff0d, 0 -3px 6px #0f0f0f33;
+  --motion-gray-text: #ada9a3;
+  --motion-gray-background: #383836;
+  --motion-gray-border: #ffffeb1a;
+  --motion-brown-text: #bca290;
+  --motion-brown-background: #45362d;
+  --motion-brown-border: #ffb18131;
+  --motion-orange-text: #cba27d;
+  --motion-orange-background: #53361f;
+  --motion-orange-border: #ff934b47;
+  --motion-yellow-text: #d8c283;
+  --motion-yellow-background: #504425;
+  --motion-yellow-border: #ffcd4b3d;
+  --motion-green-text: #8bb79d;
+  --motion-green-background: #263d30;
+  --motion-green-border: #6cffac28;
+  --motion-blue-text: #83abe1;
+  --motion-blue-background: #233850;
+  --motion-blue-border: #439bff3d;
+  --motion-purple-text: #b49cc6;
+  --motion-purple-background: #3c2d47;
+  --motion-purple-border: #c87dff33;
+  --motion-pink-text: #c897ad;
+  --motion-pink-background: #4e2b3c;
+  --motion-pink-border: #ff67b13b;
+  --motion-red-text: #d0988d;
+  --motion-red-background: #502c29;
+  --motion-red-border: #ff685c3d;
+  --motion-comment: #fecf3a26;
+  --motion-comment-line: #fecf3a8f;
+  --motion-code-comment: #998066;
+  --motion-code-keyword: #66a2cc;
+  --motion-code-name: #ecec93;
+  --motion-code-punctuation: #f0efed;
+  --motion-code-operator: #f5b83d;
+  --motion-code-number: #d1949e;
+  --motion-code-string: #bde052;
+}
+/* Thinner icons than Lucide's usual ones. */
+.motion-editor .lucide,
+.motion-toolbar .lucide,
+.motion-sheet .lucide {
+  stroke-width: 1.6;
+}
+
+/* BlockNote's own settings, which its menus and coloured text use. */
+.bn-root.motion-editor[data-color-scheme] {
+  --bn-font-family-default: var(--motion-font);
+  --bn-text-color-primary: var(--motion-text);
+  --bn-background-color-editor: transparent;
+  --bn-text-color-menu: var(--motion-text);
+  --bn-background-color-menu: var(--motion-popup);
+  --bn-text-color-hovered: var(--motion-text);
+  --bn-background-color-hovered: var(--motion-hover);
+  --bn-text-color-muted: var(--motion-text-tertiary);
+  --bn-focus-ring-color: var(--motion-focus);
+  --bn-menu-border: 0;
+  --bn-menu-radius: 10px;
+  --bn-menu-shadow: var(--motion-popup-shadow);
+  --bn-menu-item-background: transparent;
+  --bn-menu-item-radius: 6px;
+  --bn-suggestion-menu-border: 0;
+  --bn-suggestion-menu-radius: 10px;
+  --bn-suggestion-menu-shadow: var(--motion-popup-shadow);
+  --bn-toolbar-border: 0;
+  --bn-toolbar-radius: 10px;
+  --bn-toolbar-shadow: var(--motion-popup-shadow);
+  --bn-toolbar-button-background: transparent;
+  --bn-toolbar-button-radius: 6px;
+  --bn-toolbar-button-color: var(--motion-icon);
+  --bn-toolbar-button-selected-background: transparent;
+  --bn-toolbar-button-selected-color: var(--motion-accent);
+  --bn-toolbar-button-disabled-background: transparent;
+  --bn-form-popover-border: 0;
+  --bn-form-popover-radius: 10px;
+  --bn-form-popover-shadow: var(--motion-popup-shadow);
+  --bn-table-handle-border: 0;
+  --bn-table-handle-shadow: var(--motion-small-shadow);
+  --bn-tooltip-background: #0f0f0f;
+  --bn-tooltip-color: #ffffff;
+  --bn-tooltip-border: 0;
+  --bn-tooltip-radius: 6px;
+  --bn-side-menu-icon-color: var(--motion-icon-tertiary);
+  --bn-toggle-control-hover-background: var(--motion-hover);
+  --bn-toggle-add-button-color: var(--motion-text-tertiary);
+  --bn-divider-border-color: var(--motion-line);
+  --bn-block-selection-background: var(--motion-selected);
+  --bn-block-selection-border-color: transparent;
+  --bn-highlight-gray-text: var(--motion-gray-text);
+  --bn-highlight-gray-background: var(--motion-gray-background);
+  --bn-highlight-brown-text: var(--motion-brown-text);
+  --bn-highlight-brown-background: var(--motion-brown-background);
+  --bn-highlight-orange-text: var(--motion-orange-text);
+  --bn-highlight-orange-background: var(--motion-orange-background);
+  --bn-highlight-yellow-text: var(--motion-yellow-text);
+  --bn-highlight-yellow-background: var(--motion-yellow-background);
+  --bn-highlight-green-text: var(--motion-green-text);
+  --bn-highlight-green-background: var(--motion-green-background);
+  --bn-highlight-blue-text: var(--motion-blue-text);
+  --bn-highlight-blue-background: var(--motion-blue-background);
+  --bn-highlight-purple-text: var(--motion-purple-text);
+  --bn-highlight-purple-background: var(--motion-purple-background);
+  --bn-highlight-pink-text: var(--motion-pink-text);
+  --bn-highlight-pink-background: var(--motion-pink-background);
+  --bn-highlight-red-text: var(--motion-red-text);
+  --bn-highlight-red-background: var(--motion-red-background);
+}

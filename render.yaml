@@ -1,0 +1,11 @@
+# Motion without accounts and sync, as a static site. See docs/guides/going-online.md.
+services:
+  - type: web
+    name: motion
+    runtime: static
+    buildCommand: pnpm install --frozen-lockfile && pnpm build
+    staticPublishPath: ./apps/web/dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
