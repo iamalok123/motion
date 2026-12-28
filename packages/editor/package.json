@@ -20,7 +20,7 @@
     "@mantine/core": "9.9.2",
     "@mantine/hooks": "9.9.2",
     "lucide-react": "1.96.0",
-    "prosemirror-highlight": "0.16.0",
+    "prosemirror-highlight": "0.18.1",
     "prosemirror-history": "^1.5.0",
     "prosemirror-model": "^1.25.0",
     "prosemirror-state": "^1.4.4",
