@@ -17,7 +17,7 @@
     "yjs": "13.6.33"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "5.20261223.1",
+    "@cloudflare/workers-types": "5.20261225.1",
     "@types/node": "^24.0.0",
     "vitest": "5.1.2",
     "wrangler": "4.177.0"
